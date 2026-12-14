@@ -3,14 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { deleteCategory, reorderCategories } from "./actions";
+import CategoryProductList from "./CategoryProductList";
 import ConfirmButton from "../ConfirmButton";
 import s from "../../admin.module.css";
+
+type ProductNode = { id: string; name: string };
 
 type CategoryNode = {
   id: string;
   name: string;
-  productsCount: number;
-  children: { id: string; name: string; productsCount: number }[];
+  products: ProductNode[];
+  children: { id: string; name: string; products: ProductNode[] }[];
 };
 
 type Props = {
@@ -80,7 +83,7 @@ export default function CategoryTree({ categories: initialCategories, basePath }
               <span className={s.dragHandle} aria-label="Glisser pour réordonner" title="Glisser pour réordonner">
                 ⠿
               </span>
-              {category.name} ({category.productsCount} produit(s))
+              {category.name} ({category.products.length} produit(s))
             </span>
             <span className={s.treeActions}>
               <Link
@@ -102,6 +105,13 @@ export default function CategoryTree({ categories: initialCategories, basePath }
               </form>
             </span>
           </div>
+
+          {category.products.length > 0 && (
+            <details className={s.accordion}>
+              <summary>Produits ({category.products.length})</summary>
+              <CategoryProductList products={category.products} basePath={basePath} />
+            </details>
+          )}
 
           {category.children.length > 0 && (
             <details className={s.accordion}>
@@ -129,7 +139,6 @@ export default function CategoryTree({ categories: initialCategories, basePath }
                       setOverChild(null);
                     }}
                     className={[
-                      s.treeItem,
                       dragChild?.parentIndex === i && dragChild.index === j ? s.treeItemDragging : "",
                       overChild?.parentIndex === i &&
                       overChild.index === j &&
@@ -140,25 +149,34 @@ export default function CategoryTree({ categories: initialCategories, basePath }
                       .filter(Boolean)
                       .join(" ")}
                   >
-                    <span className={s.reorderGroup}>
-                      <span className={s.dragHandle} aria-label="Glisser pour réordonner" title="Glisser pour réordonner">
-                        ⠿
+                    <div className={s.treeItem}>
+                      <span className={s.reorderGroup}>
+                        <span className={s.dragHandle} aria-label="Glisser pour réordonner" title="Glisser pour réordonner">
+                          ⠿
+                        </span>
+                        {sub.name} ({sub.products.length} produit(s))
                       </span>
-                      {sub.name} ({sub.productsCount} produit(s))
-                    </span>
-                    <span className={s.treeActions}>
-                      <Link href={`${basePath}/categories/${sub.id}/edit`} className={`${s.button} ${s.buttonSecondary}`}>
-                        Modifier
-                      </Link>
-                      <form action={deleteCategory.bind(null, sub.id)}>
-                        <ConfirmButton
-                          className={`${s.button} ${s.buttonDanger}`}
-                          confirmText={`Supprimer définitivement la sous-catégorie « ${sub.name} » ? Cette action est irréversible.`}
-                        >
-                          Supprimer
-                        </ConfirmButton>
-                      </form>
-                    </span>
+                      <span className={s.treeActions}>
+                        <Link href={`${basePath}/categories/${sub.id}/edit`} className={`${s.button} ${s.buttonSecondary}`}>
+                          Modifier
+                        </Link>
+                        <form action={deleteCategory.bind(null, sub.id)}>
+                          <ConfirmButton
+                            className={`${s.button} ${s.buttonDanger}`}
+                            confirmText={`Supprimer définitivement la sous-catégorie « ${sub.name} » ? Cette action est irréversible.`}
+                          >
+                            Supprimer
+                          </ConfirmButton>
+                        </form>
+                      </span>
+                    </div>
+
+                    {sub.products.length > 0 && (
+                      <details className={s.accordion}>
+                        <summary>Produits ({sub.products.length})</summary>
+                        <CategoryProductList products={sub.products} basePath={basePath} />
+                      </details>
+                    )}
                   </li>
                 ))}
               </ul>

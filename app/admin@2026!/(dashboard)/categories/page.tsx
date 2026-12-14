@@ -11,19 +11,22 @@ export default async function CategoriesPage() {
     where: { parentId: null },
     orderBy: { position: "asc" },
     include: {
-      children: { orderBy: { position: "asc" }, include: { products: true } },
-      products: true,
+      children: {
+        orderBy: { position: "asc" },
+        include: { products: { orderBy: { position: "asc" }, select: { id: true, name: true } } },
+      },
+      products: { orderBy: { position: "asc" }, select: { id: true, name: true } },
     },
   });
 
   const tree = categories.map((category) => ({
     id: category.id,
     name: category.name,
-    productsCount: category.products.length,
+    products: category.products,
     children: category.children.map((sub) => ({
       id: sub.id,
       name: sub.name,
-      productsCount: sub.products.length,
+      products: sub.products,
     })),
   }));
 

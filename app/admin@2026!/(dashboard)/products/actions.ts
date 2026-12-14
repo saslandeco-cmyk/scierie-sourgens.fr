@@ -205,3 +205,13 @@ export async function deleteProduct(id: string) {
   revalidatePath(PRODUCTS_PATH);
   revalidatePath("/catalogue");
 }
+
+export async function reorderProducts(orderedIds: string[]) {
+  await prisma.$transaction(
+    orderedIds.map((id, index) => prisma.product.update({ where: { id }, data: { position: index } })),
+  );
+
+  revalidatePath(PRODUCTS_PATH);
+  revalidatePath(`${ADMIN_BASE_PATH}/categories`);
+  revalidatePath("/catalogue");
+}
