@@ -11,6 +11,7 @@ import {
   LoungerIcon,
   SproutIcon,
 } from "@/components/Icons";
+import { formatPrice, formatStatus } from "@/lib/priceUnits";
 import s from "./kit-pergola.module.css";
 
 const KIT_ITEMS = [
@@ -59,38 +60,43 @@ const IDEAL_FOR = [
   { Icon: SproutIcon, label: "Et bien plus…" },
 ];
 
-export default function KitPergolaSheet() {
+type KitPergolaProduct = {
+  name: string;
+  longDescription: string | null;
+  priceStatus: string | null;
+  priceUnit: string | null;
+  images: { url: string }[];
+  dimensions: { price: number | null; priceUnitSuffix: string | null }[];
+};
+
+export default function KitPergolaSheet({ product }: { product: KitPergolaProduct }) {
+  const photoUrl = product.images[0]?.url ?? "/images/kit-pergola.png";
+  const pricedDimension = product.dimensions.find((d) => d.price != null);
+  const priceText = pricedDimension
+    ? formatPrice(pricedDimension.price, product.priceUnit, pricedDimension.priceUnitSuffix)
+    : null;
+  const priceDisplay = priceText ?? formatStatus(product.priceStatus) ?? "Nous consulter";
+
   return (
     <div className={s.sheet}>
       <div className={s.header}>
-        <h2 className={s.title}>Kit pergola</h2>
+        <h2 className={s.title}>{product.name}</h2>
         <p className={s.subtitle}>Créez un espace de vie extérieur</p>
       </div>
 
       <div className={s.hero}>
         <div className={s.heroPhoto}>
-          <Image src="/images/kit-pergola.png" alt="Kit pergola toit plat 3x3m installé sur une terrasse" fill sizes="(max-width: 800px) 100vw, 55vw" />
+          <Image src={photoUrl} alt="Kit pergola toit plat 3x3m installé sur une terrasse" fill sizes="(max-width: 800px) 100vw, 55vw" />
         </div>
 
         <div className={s.heroInfo}>
-          <p className={s.heroText}>
-            Offrez à votre extérieur un espace élégant et pratique avec notre pergola toit plat en kit{" "}
-            <strong>3x3m.</strong>
-          </p>
-          <div className={s.heroTiming}>
-            <ClockIcon className={s.heroTimingIcon} />
-            <p>
-              Facile et rapide à installer, elle se monte en
-              <br />
-              <strong>moins de 2 heures</strong>
-              <br />
-              avec une simple visseuse.
-            </p>
-          </div>
+          {product.longDescription && (
+            <div className={s.heroText} dangerouslySetInnerHTML={{ __html: product.longDescription }} />
+          )}
 
           <div className={s.priceBox}>
             <span className={s.priceLabel}>Kit complet</span>
-            <span className={s.priceValue}>Nous consulter</span>
+            <span className={s.priceValue}>{priceDisplay}</span>
           </div>
         </div>
       </div>

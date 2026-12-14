@@ -73,32 +73,19 @@
 }
 
 .heroText {
-  margin: 0;
   font-size: 16px;
   line-height: 1.5;
 }
 
-.heroTiming {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.heroText p {
+  margin: 0 0 12px;
 }
 
-.heroTiming p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
+.heroText p:last-child {
+  margin-bottom: 0;
 }
 
-.heroTiming strong {
-  color: var(--sand);
-  font-size: 17px;
-}
-
-.heroTimingIcon {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
+.heroText strong {
   color: var(--sand);
 }
 

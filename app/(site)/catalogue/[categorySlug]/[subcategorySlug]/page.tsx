@@ -68,8 +68,8 @@ export default async function SubcategoryPage({
         <Link href={`/catalogue/${categorySlug}`}>{subcategory.parent?.name}</Link> / {subcategory.name}
       </p>
 
-      {subcategorySlug === "kit-pergola" ? (
-        <KitPergolaSheet />
+      {subcategorySlug === "kit-pergola" && subcategory.products[0] ? (
+        <KitPergolaSheet product={subcategory.products[0]} />
       ) : (
         <>
           <h1 className={s.title}>{subcategory.name}</h1>
