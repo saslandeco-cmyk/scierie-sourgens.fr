@@ -206,6 +206,95 @@ export function ClockIcon({ className }: IconProps) {
   );
 }
 
+export function CubeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <path d="M24 6 42 16v16L24 42 6 32V16Z" />
+      <path d="M6 16 24 26l18-10M24 26v16" />
+    </svg>
+  );
+}
+
+export function ConnectorIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <path d="M10 8v26a4 4 0 0 0 4 4h24" />
+      <circle cx="14" cy="14" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="14" cy="24" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="26" cy="38" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="36" cy="38" r="1.6" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function PlateIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <rect x="7" y="7" width="34" height="34" rx="4" />
+      <circle cx="15" cy="15" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="33" cy="15" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="33" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="33" cy="33" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="24" cy="24" r="5" />
+    </svg>
+  );
+}
+
+export function ScrewIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <circle cx="16" cy="14" r="7" />
+      <path d="M11 14h10M16 9v10" />
+      <path d="M22 20 38 36M28 20l10 10M20 28l10 10" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={4}>
+      <path d="M24 10v28M10 24h28" />
+    </svg>
+  );
+}
+
+export function ShieldIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <path d="M24 6 40 12v12c0 10-7 17-16 18C15 41 8 34 8 24V12Z" />
+      <path d="M16 23l6 6 11-13" />
+    </svg>
+  );
+}
+
+export function CutleryIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <path d="M14 6v16a4 4 0 0 1-4 4v18M12 6v12M16 6v12" />
+      <path d="M34 6c-5 0-8 5-8 11 0 5 3 8 6 9l-1 18" />
+    </svg>
+  );
+}
+
+export function LoungerIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <circle cx="34" cy="10" r="5" />
+      <path d="M38 17 24 19 8 32M8 32v10M18 24l8 8h14" />
+    </svg>
+  );
+}
+
+export function SproutIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base} strokeWidth={3}>
+      <path d="M24 42V24" />
+      <path d="M24 24c0-8-6-12-14-12 0 8 6 12 14 12Z" />
+      <path d="M24 20c0-7 6-10 13-10 0 7-6 10-13 10Z" />
+    </svg>
+  );
+}
+
 export function ArrowRight({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} {...base} strokeWidth={1.8}>

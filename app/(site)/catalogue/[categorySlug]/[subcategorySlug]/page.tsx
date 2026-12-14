@@ -5,6 +5,7 @@ import { getCategoryBySlug } from "@/lib/catalog";
 import { formatPrice, formatStatus } from "@/lib/priceUnits";
 import ProductGallery from "../../ProductGallery";
 import RealisationsGallery from "../../RealisationsGallery";
+import KitPergolaSheet from "./KitPergolaSheet";
 import s from "../../catalogue.module.css";
 
 export const dynamic = "force-dynamic";
@@ -67,72 +68,81 @@ export default async function SubcategoryPage({
         <Link href={`/catalogue/${categorySlug}`}>{subcategory.parent?.name}</Link> / {subcategory.name}
       </p>
 
-      <h1 className={s.title}>{subcategory.name}</h1>
-      {subcategory.description && (
-        <div className={s.description} dangerouslySetInnerHTML={{ __html: subcategory.description }} />
-      )}
-
-      {subcategory.products.length === 0 ? (
-        <p className={s.empty}>Aucun produit pour le moment.</p>
+      {subcategorySlug === "kit-pergola" ? (
+        <KitPergolaSheet />
       ) : (
-        <div className={s.productGrid}>
-          {subcategory.products.map((product) => {
-            const statusText = formatStatus(product.priceStatus);
-            return (
-              <div key={product.id} className={s.productCard}>
-                <ProductGallery images={product.images} name={product.name} />
-                <div className={s.productBody}>
-                  <h3>{product.name}</h3>
-                  {(() => {
-                    const dimensionRows = product.dimensions
-                      .map((d) => {
-                        const priceText = formatPrice(d.price, product.priceUnit, d.priceUnitSuffix);
-                        if (!d.dimension && !priceText && !d.description) return null;
+        <>
+          <h1 className={s.title}>{subcategory.name}</h1>
+          {subcategory.description && (
+            <div className={s.description} dangerouslySetInnerHTML={{ __html: subcategory.description }} />
+          )}
+
+          {subcategory.products.length === 0 ? (
+            <p className={s.empty}>Aucun produit pour le moment.</p>
+          ) : (
+            <div className={s.productGrid}>
+              {subcategory.products.map((product) => {
+                const statusText = formatStatus(product.priceStatus);
+                return (
+                  <div key={product.id} className={s.productCard}>
+                    <ProductGallery images={product.images} name={product.name} />
+                    <div className={s.productBody}>
+                      <h3>{product.name}</h3>
+                      {(() => {
+                        const dimensionRows = product.dimensions
+                          .map((d) => {
+                            const priceText = formatPrice(d.price, product.priceUnit, d.priceUnitSuffix);
+                            if (!d.dimension && !priceText && !d.description) return null;
+                            return (
+                              <p key={d.id} className={s.dimensionRow}>
+                                <span
+                                  className={[
+                                    s.dimensionLabel,
+                                    DIMENSION_LABEL_EXTRA_CLASS[normalizeProductName(product.name)],
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" ")}
+                                >
+                                  {d.description}
+                                  {d.description && d.dimension && " "}
+                                  {d.dimension}
+                                </span>
+                                {priceText && <span className={s.priceTag}>{priceText}</span>}
+                              </p>
+                            );
+                          })
+                          .filter(Boolean);
                         return (
-                          <p key={d.id} className={s.dimensionRow}>
-                            <span
-                              className={[
-                                s.dimensionLabel,
-                                DIMENSION_LABEL_EXTRA_CLASS[normalizeProductName(product.name)],
-                              ]
-                                .filter(Boolean)
-                                .join(" ")}
-                            >
-                              {d.description}
-                              {d.description && d.dimension && " "}
-                              {d.dimension}
-                            </span>
-                            {priceText && <span className={s.priceTag}>{priceText}</span>}
-                          </p>
+                          <div
+                            className={
+                              dimensionRows.length > 6 &&
+                              !SINGLE_COLUMN_DIMENSION_PRODUCTS.has(normalizeProductName(product.name))
+                                ? s.dimensionListTwoCol
+                                : undefined
+                            }
+                          >
+                            {dimensionRows}
+                          </div>
                         );
-                      })
-                      .filter(Boolean);
-                    return (
-                      <div
-                        className={
-                          dimensionRows.length > 6 &&
-                          !SINGLE_COLUMN_DIMENSION_PRODUCTS.has(normalizeProductName(product.name))
-                            ? s.dimensionListTwoCol
-                            : undefined
-                        }
-                      >
-                        {dimensionRows}
-                      </div>
-                    );
-                  })()}
-                  {statusText && (
-                    <p>
-                      <span className={s.priceStatus}>{statusText}</span>
-                    </p>
-                  )}
-                  {product.longDescription && (
-                    <div className={s.longDescription} dangerouslySetInnerHTML={{ __html: product.longDescription }} />
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                      })()}
+                      {statusText && (
+                        <p>
+                          <span className={s.priceStatus}>{statusText}</span>
+                        </p>
+                      )}
+                      {product.longDescription && (
+                        <div
+                          className={s.longDescription}
+                          dangerouslySetInnerHTML={{ __html: product.longDescription }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
       )}
 
       {subcategory.suggestedProducts.length > 0 && (
