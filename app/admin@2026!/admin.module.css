@@ -191,29 +191,34 @@
   padding: 10px 0;
   border-bottom: 1px solid #eee;
   gap: 12px;
+  transition: opacity 0.15s, background-color 0.15s;
 }
 
 .reorderGroup {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 
-.reorderButton {
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  width: 24px;
-  height: 24px;
-  font-size: 11px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
+.dragHandle {
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+  color: #888;
+  cursor: grab;
+  user-select: none;
 }
 
-.reorderButton:disabled {
-  opacity: 0.3;
-  cursor: default;
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.treeItemDragging {
+  opacity: 0.4;
+}
+
+.treeItemDragOver {
+  background: #f0ede4;
 }
 
 .accordion {
